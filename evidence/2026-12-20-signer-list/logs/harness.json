@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "actual": "tesSUCCESS:set:owner_count=1",
+      "case": "set_valid",
+      "expected": "tesSUCCESS:set:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_QUORUM",
+      "case": "quorum_above_total_weight",
+      "expected": "temBAD_QUORUM",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "zero_quorum_with_entries",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "nonzero_quorum_without_entries",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_SIGNER",
+      "case": "duplicate_signer",
+      "expected": "temBAD_SIGNER",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_SIGNER",
+      "case": "self_as_signer",
+      "expected": "temBAD_SIGNER",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_WEIGHT",
+      "case": "zero_weight",
+      "expected": "temBAD_WEIGHT",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "too_many_entries_without_expanded",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:set:owner_count=1",
+      "case": "nine_entries_with_expanded_ok",
+      "expected": "tesSUCCESS:set:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "wallet_locator_tag_amendment_blocked",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:set:owner_count=1",
+      "case": "wallet_locator_tag_with_expanded_ok",
+      "expected": "tesSUCCESS:set:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:set:owner_count=1",
+      "case": "phantom_signer_allowed",
+      "expected": "tesSUCCESS:set:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFFICIENT_RESERVE",
+      "case": "insufficient_reserve",
+      "expected": "tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": "temINVALID_FLAG",
+      "case": "invalid_flag_amendment_blocked",
+      "expected": "temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:set:owner_count=5",
+      "case": "legacy_owner_count_two_plus_entries",
+      "expected": "tesSUCCESS:set:owner_count=5",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:destroyed:owner_count=0",
+      "case": "legacy_destroy_releases_owner_count",
+      "expected": "tesSUCCESS:destroyed:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:set:owner_count=1",
+      "case": "replace_list_no_owner_count_growth",
+      "expected": "tesSUCCESS:set:owner_count=1",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:destroyed:owner_count=0",
+      "case": "destroy_list",
+      "expected": "tesSUCCESS:destroyed:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:destroyed:owner_count=0",
+      "case": "destroy_nonexistent_list_ok",
+      "expected": "tesSUCCESS:destroyed:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_ALTERNATIVE_KEY",
+      "case": "destroy_blocked_no_alternative_key",
+      "expected": "tecNO_ALTERNATIVE_KEY",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:destroyed:owner_count=0",
+      "case": "destroy_allowed_with_regular_key",
+      "expected": "tesSUCCESS:destroyed:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:weight=3:quorum=3",
+      "case": "multisign_quorum_met",
+      "expected": "tesSUCCESS:weight=3:quorum=3",
+      "pass": true
+    },
+    {
+      "actual": "tefBAD_QUORUM",
+      "case": "multisign_below_quorum",
+      "expected": "tefBAD_QUORUM",
+      "pass": true
+    },
+    {
+      "actual": "tefBAD_SIGNATURE",
+      "case": "multisign_unknown_signer",
+      "expected": "tefBAD_SIGNATURE",
+      "pass": true
+    },
+    {
+      "actual": "Duplicate Signers not allowed.",
+      "case": "multisign_duplicate_signer",
+      "expected": "Duplicate Signers not allowed.",
+      "pass": true
+    },
+    {
+      "actual": "Unsorted Signers array.",
+      "case": "multisign_unsorted_signers",
+      "expected": "Unsorted Signers array.",
+      "pass": true
+    },
+    {
+      "actual": "Invalid multisigner.",
+      "case": "multisign_self_signer",
+      "expected": "Invalid multisigner.",
+      "pass": true
+    },
+    {
+      "actual": "Invalid signature on account bob.",
+      "case": "multisign_invalid_signature",
+      "expected": "Invalid signature on account bob.",
+      "pass": true
+    },
+    {
+      "actual": "Cannot both single- and multi-sign.",
+      "case": "multisign_both_single_and_multi",
+      "expected": "Cannot both single- and multi-sign.",
+      "pass": true
+    },
+    {
+      "actual": "tefNOT_MULTI_SIGNING",
+      "case": "multisign_no_signer_list",
+      "expected": "tefNOT_MULTI_SIGNING",
+      "pass": true
+    },
+    {
+      "actual": "tefMASTER_DISABLED",
+      "case": "multisign_master_disabled_signer",
+      "expected": "tefMASTER_DISABLED",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:weight=3:quorum=3",
+      "case": "multisign_regular_key_signer",
+      "expected": "tesSUCCESS:weight=3:quorum=3",
+      "pass": true
+    },
+    {
+      "actual": "tefBAD_SIGNATURE",
+      "case": "multisign_wrong_regular_key",
+      "expected": "tefBAD_SIGNATURE",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:weight=1:quorum=1",
+      "case": "multisign_phantom_signer",
+      "expected": "tesSUCCESS:weight=1:quorum=1",
+      "pass": true
+    },
+    {
+      "actual": "52fc2ed6c9265e36d25dcf03e4a2adb5d50220e7fec19abc04885d96c4a6cacf",
+      "case": "signer_list_canonical_sha256_full",
+      "expected": "52fc2ed6c9265e36d25dcf03e4a2adb5d50220e7fec19abc04885d96c4a6cacf",
+      "pass": true
+    }
+  ],
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "signer_list_canonical_sha256": "52fc2ed6c9265e36d25dcf03e4a2adb5d50220e7fec19abc04885d96c4a6cacf"
+}
