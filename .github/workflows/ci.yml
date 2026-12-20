@@ -11,6 +11,8 @@ jobs:
         run: |
           python3 evidence/2026-12-20-signer-list/harness/model.py | tee harness-output.json
           python3 -c "import json; d=json.load(open('harness-output.json')); assert d['overall_pass'], d; print('overall_pass:', d['overall_pass']); [print(c['case'], c['pass']) for c in d['cases']]"
+      - name: Verify upstream postfiatd pin (fetch + rev-parse HEAD)
+        run: bash evidence/2026-12-20-signer-list/scripts/verify-upstream-pin.sh
       - name: Verify manifest
         working-directory: evidence/2026-12-20-signer-list
         run: sha256sum -c MANIFEST.sha256
