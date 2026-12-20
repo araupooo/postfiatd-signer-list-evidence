@@ -116,8 +116,17 @@ Full expected/actual list in `logs/harness.json`.
 
 ```sh
 python3 harness/model.py            # JSON on stdout, PASS line on stderr
+bash scripts/verify-upstream-pin.sh # fetch postfiatd at the pinned commit,
+                                    # print git rev-parse HEAD, grep cited lines
 sha256sum -c MANIFEST.sha256        # from this evidence directory
 ```
+
+The upstream pin check fetches
+`https://github.com/postfiatorg/postfiatd.git` at depth 1 for commit
+`0085a1ff885d6a446369cf73a4430f75af22be55`, checks out `FETCH_HEAD`,
+prints `git rev-parse HEAD`, asserts it equals the pin, and greps the
+cited error-code lines. CI runs it as the step
+"Verify upstream postfiatd pin (fetch + rev-parse HEAD)".
 
 CI (`.github/workflows/ci.yml`) runs the harness, verifies the manifest,
 checks one-byte tamper detection, and repeats both from a clean clone at

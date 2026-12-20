@@ -34,8 +34,9 @@ STTx.cpp = `src/libxrpl/protocol/STTx.cpp`.
 | quorum arithmetic | Transactor.cpp:935, 1051, 1055-1059; multisign_quorum_met, multisign_below_quorum | verified |
 | canonical list digest | signer_list_canonical_sha256_full (full SHA-256 in logs/harness.json) | verified |
 | batch multi-sign / delegate paths | STTx.cpp checkBatchMultiSign | documented-only |
+| upstream pin fetch + rev-parse | scripts/verify-upstream-pin.sh; CI step 'Verify upstream postfiatd pin (fetch + rev-parse HEAD)'; clean-clone-transcript.txt | verified |
 | live execution, amendment state | — | unproven |
 
-Files: REPORT.md, INDEX.md, harness/model.py, logs/harness.json,
+Files: REPORT.md, INDEX.md, harness/model.py, scripts/verify-upstream-pin.sh, logs/harness.json,
 logs/harness.log, clean-clone-transcript.txt, MANIFEST.sha256.
 CI: ../../.github/workflows/ci.yml and tamper-abort.yml.

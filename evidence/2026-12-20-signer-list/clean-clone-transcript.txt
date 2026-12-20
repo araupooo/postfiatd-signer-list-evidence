@@ -219,10 +219,27 @@ HARNESS PASS: all 35 cases passed
   "signer_list_canonical_sha256": "52fc2ed6c9265e36d25dcf03e4a2adb5d50220e7fec19abc04885d96c4a6cacf"
 }
 exit:0
+$ bash scripts/verify-upstream-pin.sh
++ git init /tmp/tmp.I9tVD9G5J3 && cd /tmp/tmp.I9tVD9G5J3
++ git remote add origin https://github.com/postfiatorg/postfiatd.git
++ git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
++ git checkout FETCH_HEAD
++ git rev-parse HEAD
+0085a1ff885d6a446369cf73a4430f75af22be55
+PIN VERIFIED: HEAD == 0085a1ff885d6a446369cf73a4430f75af22be55
++ grep -n temBAD_QUORUM src/xrpld/app/tx/detail/SetSignerList.cpp
+328:        return temBAD_QUORUM;
++ grep -n tecNO_ALTERNATIVE_KEY src/xrpld/app/tx/detail/SetSignerList.cpp
+414:        return tecNO_ALTERNATIVE_KEY;
++ grep -n tefBAD_QUORUM src/xrpld/app/tx/detail/Transactor.cpp
+1058:        return tefBAD_QUORUM;
+UPSTREAM PIN CHECK PASS
+exit:0
 $ sha256sum -c MANIFEST.sha256
 REPORT.md: OK
 INDEX.md: OK
 harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
 logs/harness.json: OK
 logs/harness.log: OK
 CLEAN CLONE PASS (local staged clone; CI repeats from public repo at exact commit)
